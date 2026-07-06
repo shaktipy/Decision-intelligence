@@ -1,65 +1,110 @@
-import Image from "next/image";
+"use client";
+import React, { useState } from "react";
+import styles from "./page.module.css";
+import FileUploadModal from "@/components/FileUploadModal";
+import DashboardChart from "@/components/DashboardChart";
 
 export default function Home() {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isUploading, setIsUploading] = useState(false);
+
+  const handleUpload = (file: File) => {
+    setIsUploading(true);
+    // Simulate upload delay for UI effect
+    setTimeout(() => {
+      setIsUploading(false);
+      // Here we would typically parse the file and update dashboard state
+      alert(`Successfully processed ${file.name}. AI is generating insights...`);
+    }, 1500);
+  };
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className={`${styles.dashboard} animate-fade-in`}>
+      <header className={styles.header}>
+        <div>
+          <h2 className={styles.title}>City Intelligence Hub</h2>
+          <p className={styles.subtitle}>Real-time urban analytics and AI insights</p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <button 
+          className={styles.actionButton}
+          onClick={() => setIsModalOpen(true)}
+        >
+          {isUploading ? 'Processing...' : 'Upload Dataset'}
+        </button>
+      </header>
+
+      <section className={styles.statsGrid}>
+        <div className={`${styles.statCard} glass-panel`}>
+          <div className={styles.statHeader}>
+            <span>Traffic Congestion</span>
+            <span className={styles.statTrend}><span className={styles.trendDown}>↓ 12%</span></span>
+          </div>
+          <div className={styles.statValue}>Moderate</div>
         </div>
-      </main>
+        <div className={`${styles.statCard} glass-panel`}>
+          <div className={styles.statHeader}>
+            <span>Air Quality Index (AQI)</span>
+            <span className={styles.statTrend}><span className={styles.trendUp}>↑ 5%</span></span>
+          </div>
+          <div className={styles.statValue}>42 (Good)</div>
+        </div>
+        <div className={`${styles.statCard} glass-panel`}>
+          <div className={styles.statHeader}>
+            <span>Active Incidents</span>
+            <span className={styles.statTrend}><span className={styles.trendUp}>↑ 2</span></span>
+          </div>
+          <div className={styles.statValue}>14</div>
+        </div>
+        <div className={`${styles.statCard} glass-panel`}>
+          <div className={styles.statHeader}>
+            <span>Energy Grid Load</span>
+            <span className={styles.statTrend}><span className={styles.trendDown}>↓ 3%</span></span>
+          </div>
+          <div className={styles.statValue}>78%</div>
+        </div>
+      </section>
+
+      <section className={styles.mainGrid}>
+        <div className={`${styles.chartCard} glass-panel`}>
+          <h3 className={styles.cardTitle}>
+            <span>Urban Activity Trends</span>
+          </h3>
+          <DashboardChart />
+        </div>
+        
+        <div className={`${styles.aiInsightsCard} glass-panel`}>
+          <h3 className={styles.cardTitle}>
+            <span className={styles.aiIcon}>✨</span> 
+            AI-Generated Insights
+          </h3>
+          <div className={styles.insightList}>
+            <div className={styles.insightItem}>
+              <div className={styles.insightDot}></div>
+              <div className={styles.insightText}>
+                <strong>Optimization:</strong> Traffic flow on Northern Corridor can be improved by 15% by adjusting signal timing during 8 AM - 10 AM.
+              </div>
+            </div>
+            <div className={`${styles.insightItem} ${styles.alert}`}>
+              <div className={styles.insightDot}></div>
+              <div className={styles.insightText}>
+                <strong>Anomaly Detected:</strong> Unusual spike in energy consumption in Sector 4. Recommending grid load balancing.
+              </div>
+            </div>
+            <div className={styles.insightItem}>
+              <div className={styles.insightDot}></div>
+              <div className={styles.insightText}>
+                <strong>Forecast:</strong> Public transit utilization expected to increase by 22% this weekend due to the city festival.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <FileUploadModal 
+        isOpen={isModalOpen} 
+        onClose={() => setIsModalOpen(false)} 
+        onUpload={handleUpload} 
+      />
     </div>
   );
 }

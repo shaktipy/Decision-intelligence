@@ -1,0 +1,10 @@
+timestamp,sensor_id,location,traffic_volume,aqi,energy_load_kw,active_incidents
+2026-07-06T08:00:00,S-01,Northern Corridor,450,42,850,0
+2026-07-06T08:15:00,S-01,Northern Corridor,480,44,870,1
+2026-07-06T08:30:00,S-01,Northern Corridor,520,45,900,0
+2026-07-06T08:00:00,S-02,Sector 4,120,38,1200,0
+2026-07-06T08:15:00,S-02,Sector 4,135,39,1800,0
+2026-07-06T08:30:00,S-02,Sector 4,140,40,2400,1
+2026-07-06T08:00:00,S-03,Downtown Central,850,55,1100,2
+2026-07-06T08:15:00,S-03,Downtown Central,920,58,1150,2
+2026-07-06T08:30:00,S-03,Downtown Central,980,62,1200,3
